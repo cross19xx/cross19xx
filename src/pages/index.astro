@@ -50,9 +50,7 @@ const photos = await getCollection('photos');
 const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
 ---
 
-<BaseLayout
-  title={`${title} - Software Engineer + Photographer`}
-  description={description}>
+<BaseLayout title={`${title} - Software Engineer + Photographer`} description={description}>
   <!-- Opt this page out of the global reveal observer; Motion drives reveals below. -->
   <div data-motion-reveals hidden></div>
 
@@ -97,8 +95,7 @@ const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
       <p class="reveal text-muted-foreground mt-8 font-mono text-sm [--reveal-delay:400ms]">
         9+ years shipping mobile — most recently Senior Mobile/ Full-Stack Engineer at Wellthy
         &middot;
-        <a href="/about#experience" class="inline-link">full history</a
-        >
+        <a href="/about#experience" class="inline-link">full history</a>
       </p>
     </div>
   </section>

@@ -9,7 +9,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!dist", "!.astro", "!**/*.css"]
+    "includes": ["**", "!dist", "!.astro", "!.vercel", "!**/*.css"]
   },
   "formatter": {
     "enabled": true,

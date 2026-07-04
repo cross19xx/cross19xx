@@ -1,7 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
-import { z } from 'astro:schema';
 
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 import { turso } from './turso';
 

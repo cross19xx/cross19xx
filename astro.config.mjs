@@ -9,6 +9,10 @@ import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 
 export default defineConfig({
   adapter: vercel(),
+  // Astro 7 changed the default to 'jsx', which strips whitespace between inline elements.
+  // Keep the HTML-aware v6 behavior to avoid re-auditing every template for lost
+  // inter-element spaces.
+  compressHTML: true,
   fonts: [
     {
       provider: fontProviders.local(),

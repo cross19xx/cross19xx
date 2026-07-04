@@ -94,7 +94,9 @@ export function createHeatmapSounds({
 
   function getPlayableAudioContext({
     unlock = false,
-  }: { unlock?: boolean } = {}): AudioContext | null {
+  }: {
+    unlock?: boolean;
+  } = {}): AudioContext | null {
     if (unlock) {
       audioUnlocked = true;
     }

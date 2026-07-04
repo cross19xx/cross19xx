@@ -48,11 +48,7 @@ const ogImageIsGenerated = !image;
 <meta property="og:type" content={publishedTime ? 'article' : 'website'} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:image" content={ogImage.href} />
-{
-  publishedTime && (
-    <meta property="article:published_time" content={publishedTime.toISOString()} />
-  )
-}
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {
   ogImageIsGenerated && (
     <Fragment>
