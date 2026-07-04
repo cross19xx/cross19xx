@@ -1,8 +1,11 @@
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
+
+import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 
 export default defineConfig({
   adapter: vercel(),
@@ -50,6 +53,9 @@ export default defineConfig({
   },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') }), mdx(), tailwindcss()],
   markdown: {
+    // MDX inherits the processor's plugins, so `readingTime` is injected for
+    // both .md and .mdx (see src/lib/remark-reading-time.mjs).
+    processor: unified({ remarkPlugins: [remarkReadingTime] }),
     shikiConfig: {
       theme: 'dracula',
     },

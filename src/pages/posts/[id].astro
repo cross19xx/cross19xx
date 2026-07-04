@@ -35,7 +35,7 @@ export async function getStaticPaths() {
 }
 
 const { post, older, newer } = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
 const title = constructPageTitle(post.data.title);
 const articleDate = fullDate(post.data.date);
 
@@ -55,7 +55,7 @@ const navLink =
         >
         <p
           class="reveal text-caption-foreground mt-10 font-mono text-sm tracking-wide uppercase [--reveal-delay:100ms]">
-          {articleDate} · {post.data.readingTime} min · {post.data.topic}
+          {articleDate} · {remarkPluginFrontmatter.readingTime} min · {post.data.topic}
         </p>
         <h1
           class="reveal font-display mt-6 max-w-[26ch] text-4xl font-medium tracking-tight text-pretty [--reveal-delay:200ms] sm:text-5xl">

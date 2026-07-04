@@ -12,7 +12,6 @@ const blog = defineCollection({
     description: z.string(),
     lede: z.string(),
     date: z.coerce.date(),
-    readingTime: z.number(),
     topic: z.enum(['Engineering', 'Photography', 'Life']),
   }),
 });
