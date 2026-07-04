@@ -76,6 +76,7 @@ const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
         <a
           href={blobUrl('Kenneth_Kwakye-Gyamfi_Resume.pdf')}
           target="_blank"
+          rel="noopener noreferrer"
           class="bg-foreground/90 text-background hover:bg-foreground rounded-md px-5 py-2.5 text-sm font-medium transition-transform active:scale-98">
           Résumé (PDF) ↗
         </a>
@@ -96,10 +97,7 @@ const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
       <p class="reveal text-muted-foreground mt-8 font-mono text-sm [--reveal-delay:400ms]">
         9+ years shipping mobile — most recently Senior Mobile/ Full-Stack Engineer at Wellthy
         &middot;
-        <a
-          href="/about#experience"
-          class="text-foreground decoration-border hover:text-foreground/90 hover:decoration-foreground/90 underline underline-offset-4"
-          >full history</a
+        <a href="/about#experience" class="inline-link">full history</a
         >
       </p>
     </div>
@@ -196,7 +194,8 @@ const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
       <a
         href="https://www.instagram.com/kenneth_kwakyegyamfi"
         class="text-foreground/90 hover:text-foreground inline-flex items-center gap-2 text-sm font-medium"
-        target="_blank">
+        target="_blank"
+        rel="noopener noreferrer">
         Instagram <ExternalLinkIcon class="size-3" />
       </a>
     </div>

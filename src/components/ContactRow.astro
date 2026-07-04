@@ -45,17 +45,18 @@ const {
         type="button"
         data-copy-email
         data-email={EMAIL}
-        aria-live="polite"
         class="border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors">
         <span data-copy-label>Copy</span>
         <CheckIcon class="hidden size-3.5" data-copy-check aria-hidden="true" />
       </button>
+      <span data-copy-status aria-live="polite" class="sr-only"></span>
     </div>
     <p class="reveal text-muted-foreground mt-6 text-sm [--reveal-delay:300ms]">
       or <a
         href={blobUrl('Kenneth_Kwakye-Gyamfi_Resume.pdf')}
         target="_blank"
-        class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4"
+        rel="noopener noreferrer"
+        class="inline-link"
         >download my résumé (PDF) ↗</a
       >.
     </p>
@@ -69,6 +70,7 @@ const {
     if (!button) return;
     const label = button.querySelector<HTMLElement>('[data-copy-label]');
     const check = button.querySelector<SVGElement>('[data-copy-check]');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
     const email = button.dataset.email ?? '';
     let resetTimer = 0;
 
@@ -80,10 +82,12 @@ const {
       }
       if (label) label.textContent = 'Copied';
       if (check) check.classList.remove('hidden');
+      if (status) status.textContent = 'Email address copied to clipboard';
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
         if (label) label.textContent = 'Copy';
         if (check) check.classList.add('hidden');
+        if (status) status.textContent = '';
       }, 2000);
     });
   };
