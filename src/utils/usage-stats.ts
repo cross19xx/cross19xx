@@ -167,6 +167,7 @@ export function formatAgentName(agent: string): string {
       if (lower === 'gpt') return 'GPT';
       if (lower === 'glm') return 'GLM';
       if (lower === 'ai') return 'AI';
+      if (lower === 'pi') return 'Oh My Pi!';
       return part.charAt(0).toUpperCase() + part.slice(1);
     })
     .join(' ');

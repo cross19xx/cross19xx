@@ -62,6 +62,7 @@ export function formatFallbackModelName(modelName: string): string {
     .join(' ');
 }
 
-export function getModelDetails(name: string): { name: string; provider: ProviderKey | null } {
-  return MODEL_DETAILS[name] ?? { name: formatFallbackModelName(name), provider: null };
+export function getModelDetails(name: string) {
+  const key = name.replace(/^\[pi\] /, '');
+  return MODEL_DETAILS[key] ?? { name: formatFallbackModelName(key), provider: null };
 }
