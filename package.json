@@ -11,7 +11,7 @@
     "build": "astro build",
     "deploy": "node --env-file=.env scripts/trigger-deploy.mjs",
     "dev": "astro dev --port 3344",
-    "format": "biome format --write",
+    "format": "biome format --write && prettier --write \"src/**/*.{astro,mdx}\" --log-level warn",
     "kitchen:set": "node --env-file=.env scripts/kitchen.mjs set",
     "kitchen:list": "node --env-file=.env scripts/kitchen.mjs list",
     "kitchen:rm": "node --env-file=.env scripts/kitchen.mjs rm",
