@@ -8,6 +8,7 @@ import ContactRow from '_/components/ContactRow.astro';
 import HomeSection from '_/components/HomeSection.astro';
 import PostRow from '_/components/PostRow.astro';
 import ProjectRow from '_/components/ProjectRow.astro';
+import { PAGE_META } from '_/data/pages';
 import { projects } from '_/data/projects';
 import BaseLayout from '_/layouts/Base.astro';
 import { blobUrl, MASONRY_BREAKPOINTS, padNumber } from '_/utils/misc';
@@ -39,6 +40,8 @@ const skills: { name: string; blurb: string }[] = [
 
 const featuredProjects = projects.filter((project) => project.featured);
 
+const { title, description } = PAGE_META['/'];
+
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -48,8 +51,8 @@ const featuredPhotos = shuffle(photos.filter((photo) => photo.data.featured));
 ---
 
 <BaseLayout
-  title="Kenneth Kwakye-Gyamfi - Software Engineer + Photographer"
-  description="Kenneth Kwakye-Gyamfi is a senior mobile & web full stack engineer, husband, father, photographer, and a proud Ghanaian.">
+  title={`${title} - Software Engineer + Photographer`}
+  description={description}>
   <!-- Opt this page out of the global reveal observer; Motion drives reveals below. -->
   <div data-motion-reveals hidden></div>
 
