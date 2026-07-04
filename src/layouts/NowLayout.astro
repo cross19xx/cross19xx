@@ -2,6 +2,7 @@
 import { CalendarIcon } from '@lucide/astro';
 
 import PageIntro from '_/components/PageIntro.astro';
+import { PAGE_META } from '_/data/pages';
 import BaseLayout from '_/layouts/Base.astro';
 import { constructPageTitle } from '_/utils/misc';
 
@@ -11,9 +12,10 @@ const { frontmatter } = Astro.props;
 const { description, updated } = frontmatter;
 
 const updateDate = dayjs(updated).format('MMMM D, YYYY');
+const { title, description: pageDescription } = PAGE_META['/now'];
 ---
 
-<BaseLayout title={constructPageTitle('Now')} description="What is Kenneth currently up to?">
+<BaseLayout title={constructPageTitle(title)} description={pageDescription}>
   <PageIntro eyebrow="01 / A Snapshot" title="Now" description={description} />
 
   <div class="border-border border-t py-12 sm:py-16">

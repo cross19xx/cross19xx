@@ -24,6 +24,10 @@ export const PAGE_META = {
     title: 'About',
     description: 'Full stack mobile and web developer and photographer based in Accra, Ghana.',
   },
+  '/now': {
+    title: 'Now',
+    description: 'What Kenneth is currently focused on — a snapshot of work, building, and life.',
+  },
   '/projects': {
     title: 'Projects',
     description: 'Apps, tools, and ideas in various states of done.',
