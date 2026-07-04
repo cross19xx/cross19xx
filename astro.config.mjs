@@ -44,11 +44,11 @@ export default defineConfig({
   ],
   image: {
     domains: [
-      'assets.ui.sh', // TODO: Remove this once the images are hosted on the blob store
+      'pub-32aa03d265b140769e80da7a080c5b0a.r2.dev', // Photo archive (Cloudflare R2)
       'ro5duieh0n6tvtsi.public.blob.vercel-storage.com',
     ],
   },
-  integrations: [sitemap(), mdx(), tailwindcss()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') }), mdx(), tailwindcss()],
   markdown: {
     shikiConfig: {
       theme: 'dracula',
