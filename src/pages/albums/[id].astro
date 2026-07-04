@@ -44,7 +44,7 @@ const pageDescription = `${album.data.title} - ${album.data.description}`;
 
 <BaseLayout title={pageTitle} description={pageDescription}>
   <PageIntro
-    eyebrow={album.data.label}
+    eyebrow={album.data.label ?? ''}
     title={album.data.title}
     description={album.data.description}>
     <p slot="page-link" class="mb-4">

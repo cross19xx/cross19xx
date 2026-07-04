@@ -343,7 +343,8 @@ for (const day of calendarDays) {
 
       let activeIndex: number | null = null;
 
-      function showTooltip(event: PointerEvent | MouseEvent, index: number) {
+      // Arrow consts (not hoisted declarations) so TS keeps the null-guard narrowing above.
+      const showTooltip = (event: PointerEvent | MouseEvent, index: number) => {
         const day = data[index];
 
         if (!day) {
@@ -369,12 +370,12 @@ for (const day of calendarDays) {
 
         renderModels(tooltipModels, day, icons);
         moveTooltip(tooltip, event);
-      }
+      };
 
-      function hideTooltip() {
+      const hideTooltip = () => {
         activeIndex = null;
         delete tooltip.dataset.visible;
-      }
+      };
 
       root.querySelectorAll<HTMLElement>('[data-usage-cell]').forEach((cell) => {
         cell.addEventListener('pointerenter', (event) => {
