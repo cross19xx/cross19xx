@@ -12,15 +12,16 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  publishedTime?: Date;
 }
 
-const { description, title, image } = Astro.props;
+const { description, title, image, publishedTime } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" class="scheme-light-dark">
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead title={title} description={description} image={image} publishedTime={publishedTime} />
     <ClientRouter />
   </head>
 
