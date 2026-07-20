@@ -1,4 +1,4 @@
-export const EMAIL = 'kenneth.cross95@gmail.com';
+export const EMAIL = 'kenneth.cross19xx@gmail.com';
 
 export const SITE_NAME = 'Kenneth Kwakye-Gyamfi';
 
