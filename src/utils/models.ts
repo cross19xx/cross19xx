@@ -19,6 +19,7 @@ export const MODEL_DETAILS: Record<string, ModelDetail> = {
   'claude-opus-4-7': { name: 'Opus 4.7', provider: 'anthropic' },
   'claude-opus-4-6': { name: 'Opus 4.6', provider: 'anthropic' },
   'claude-opus-4-5': { name: 'Opus 4.5', provider: 'anthropic' },
+  'claude-opus-5': { name: 'Opus 5', provider: 'anthropic' },
   'claude-sonnet-4-6': { name: 'Sonnet 4.6', provider: 'anthropic' },
   'claude-sonnet-4-5': { name: 'Sonnet 4.5', provider: 'anthropic' },
   'claude-sonnet-5': { name: 'Sonnet 5', provider: 'anthropic' },
